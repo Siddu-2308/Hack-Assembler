@@ -29,7 +29,7 @@ end
 module Cinst = struct
  type const=Zero|One|MinusOne
  type unaryop=BNeg|UMinus|Succ|Pred|ID 
- type binaryop=Add|Sub|And|Or
+ type binaryop=Add|Sub|BAnd|BOr
  type output =
     | Const of const
     | Uapply of unaryop * Reg.regc
