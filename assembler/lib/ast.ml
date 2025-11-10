@@ -1,28 +1,28 @@
 module Reg = struct
-   type destination = A | D | M | AD | AMD | DM | ADM
-   let reg =function
+   type destination = A | D | M | AD | AMD | DM 
+   (*let reg =function
    | M ->[0;0;1]
    | D ->[0;1;0]
    | A ->[1;0;0]
    | AD ->[1;0;1]
    | AMD ->[1;1;1]
    | DM ->[1;1;0]
-   | ADM ->[1;1;1]
+   | ADM ->[1;1;1]*)
 
    type regc= M | D | A
    type aorm= A | M
 end
 
 module Jump = struct
-   type jump = JGT | JEQ | JGE | JLT | JNE | JLE | JMP
-   let jump =function
+   type jinst = NULL |JGT | JEQ | JGE | JLT | JNE | JLE | JMP
+   (*let jump =function
    | JGT ->[0;0;1]
    | JEQ ->[0;1;0]
    | JGE ->[0;1;1]
    | JLT ->[1;0;0]
    | JNE ->[1;0;1]
    | JLE ->[1;1;0]
-   | JMP ->[1;1;1]
+   | JMP ->[1;1;1]*)
 
 end
 
@@ -37,19 +37,16 @@ module Cinst = struct
 end
 
 type cinst = {
-  destination : Reg.destination;
+  destination : Reg.destination option;
   output      : Cinst.output;
-  jump        : Jump.jinst;
+  jump        : Jump.jinst option;
 }
-
-type inst =
-  | A of int
-  | C of cinst
 
 type 'v instruction =
   | A of 'v
   | C of cinst
-
+  | L of string
 let map f = function
   | A x -> A (f x)
   | C _ as c -> c
+  | L x -> L x
