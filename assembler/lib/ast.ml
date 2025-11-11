@@ -1,6 +1,6 @@
 module Reg = struct
    type destination = A | D | M | AD | AMD | DM  | AM |NULL
-   type regc= M | D | A
+   type regc= M | D | A 
    type aorm= A | M
 end
 
