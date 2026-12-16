@@ -1,2 +1,6 @@
 (test
- (name test_assembler))
+ (name test_assembler)
+ (libraries assembler))
+
+(cram
+ (deps ../bin/main.exe))

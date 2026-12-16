@@ -1,35 +1,49 @@
-module Reg = struct
-   type destination = A | D | M | AD | AMD | DM  | AM |NULL
-   type regc= M | D | A 
-   type aorm= A | M
-end
+type address = Literal of int | Symbol of string
 
-module Jump = struct
-   type jinst = NULL |JGT | JEQ | JGE | JLT | JNE | JLE | JMP
+(* Each C-instruction field stores its validated Hack bit pattern. *)
+type cinst = { destination : int; output : int; jump : int }
+type 'a instruction = A of 'a | C of cinst | L of string
 
-end
+exception Error of int * string
+let error line fmt = Printf.ksprintf (fun message -> raise (Error (line, message))) fmt
 
-module Comp = struct
- type const=Zero|One|MinusOne
- type unaryop=BNeg|UMinus|Succ|Pred|ID 
- type binaryop=Add|Sub|BAnd|BOr
- type output =
-    | Const of const
-    | Uapply of unaryop * Reg.regc
-    | Bapply of binaryop * Reg.aorm
-end
+let predefined () =
+  let table = Hashtbl.create 64 in
+  List.iteri (fun i name -> Hashtbl.add table name i)
+    ["SP"; "LCL"; "ARG"; "THIS"; "THAT"];
+  for i = 0 to 15 do
+    Hashtbl.add table ("R" ^ string_of_int i) i
+  done;
+  Hashtbl.add table "SCREEN" 16384;
+  Hashtbl.add table "KBD" 24576;
+  table
 
-type cinst = {
-  destination : Reg.destination option;
-  output      : Cinst.output;
-  jump        : Jump.jinst option;
-}
-
-type 'v instruction =
-  | A of 'v
-  | C of cinst
-  | L of string
-let map f = function
-  | A x -> A (f x)
-  | C _ as c -> c
-  | L x -> L x
+let resolve program =
+  let symbols = predefined () in
+  (* Labels name the next ROM word and consume no space themselves. *)
+  let rom = ref 0 in
+  List.iter (fun (line, instruction) ->
+    if !rom >= 32768 then error line "ROM address exceeds 32767";
+    match instruction with
+    | L name ->
+        if Hashtbl.mem symbols name then error line "symbol %S already defined" name;
+        Hashtbl.add symbols name !rom
+    | A _ | C _ -> incr rom
+  ) program;
+  let next = ref 16 in
+  let address line name =
+    match Hashtbl.find_opt symbols name with
+    | Some value -> value
+    | None ->
+        if !next >= 16384 then error line "variable RAM exhausted";
+        let value = !next in
+        Hashtbl.add symbols name value;
+        incr next;
+        value
+  in
+  List.filter_map (function
+    | _, L _ -> None
+    | _, C fields -> Some (C fields)
+    | _, A (Literal n) -> Some (A n)
+    | line, A (Symbol name) -> Some (A (address line name))
+  ) program
