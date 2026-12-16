@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-label="Hack Assembler — OCaml">
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10101d"/><stop offset="1" stop-color="#291744"/></linearGradient>
+  <linearGradient id="accent"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#e879f9"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#b39aff" stroke-opacity=".09"/></pattern>
+</defs>
+<rect width="1000" height="280" rx="18" fill="url(#bg)"/>
+<rect width="1000" height="280" rx="18" fill="url(#grid)"/>
+<path d="M0 263H1000" stroke="url(#accent)" stroke-width="3"/>
+<g font-family="ui-monospace,Consolas,monospace">
+<text x="50" y="55" font-size="14" letter-spacing="3" fill="#c4b5fd">NAND2TETRIS / TOOLCHAIN</text>
+<text x="48" y="131" font-size="58" font-weight="700" fill="#f5f3ff">Hack Assembler</text>
+<text x="51" y="172" font-size="20" fill="#d8cffa">Hack assembly → 16-bit machine code</text>
+<rect x="50" y="198" width="112" height="32" rx="8" fill="#392651" stroke="#7958b5"/>
+<text x="106" y="219" font-size="15" text-anchor="middle" fill="#e9d5ff">OCaml</text>
+<rect x="174" y="198" width="124" height="32" rx="8" fill="#392651" stroke="#7958b5"/>
+<text x="236" y="219" font-size="15" text-anchor="middle" fill="#e9d5ff">16-bit ISA</text>
+<g transform="translate(700 43)">
+<g stroke="#a78bfa" stroke-width="3" stroke-linecap="round">
+<path d="M20 0v18 M20 174v18 M0 25h18 M168 25h18"/><path d="M41 0v18 M41 174v18 M0 48h18 M168 48h18"/><path d="M62 0v18 M62 174v18 M0 71h18 M168 71h18"/><path d="M83 0v18 M83 174v18 M0 94h18 M168 94h18"/><path d="M104 0v18 M104 174v18 M0 117h18 M168 117h18"/><path d="M125 0v18 M125 174v18 M0 140h18 M168 140h18"/><path d="M146 0v18 M146 174v18 M0 163h18 M168 163h18"/>
+</g>
+<rect x="18" y="18" width="150" height="156" rx="13" fill="#211632" stroke="url(#accent)" stroke-width="2"/>
+<rect x="30" y="30" width="126" height="132" rx="7" fill="#302047" stroke="#7150a1"/>
+<text x="93" y="86" font-size="39" font-weight="700" text-anchor="middle" fill="#e9d5ff">H</text>
+<text x="93" y="119" font-size="13" text-anchor="middle" fill="#c4b5fd">111 010</text>
+<text x="93" y="139" font-size="13" text-anchor="middle" fill="#c4b5fd">16 BIT</text>
+</g>
+</g></svg>
