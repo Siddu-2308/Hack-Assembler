@@ -2,6 +2,8 @@ type address = Literal of int | Symbol of string
 
 (* Each C-instruction field stores its validated Hack bit pattern. *)
 type cinst = { destination : int; output : int; jump : int }
+(* Before resolution, @loop holds a symbol and @42 holds a literal.
+   After resolution, both A-instructions hold an integer address. *)
 type 'a instruction = A of 'a | C of cinst | L of string
 
 exception Error of int * string
@@ -9,6 +11,7 @@ let error line fmt = Printf.ksprintf (fun message -> raise (Error (line, message
 
 let predefined () =
   let table = Hashtbl.create 64 in
+  (* SP through THAT are aliases for R0 through R4, in that order. *)
   List.iteri (fun i name -> Hashtbl.add table name i)
     ["SP"; "LCL"; "ARG"; "THIS"; "THAT"];
   for i = 0 to 15 do
@@ -30,11 +33,14 @@ let resolve program =
         Hashtbl.add symbols name !rom
     | A _ | C _ -> incr rom
   ) program;
+  (* Now that we know every label, even a forward reference like @END
+     can be distinguished from a new variable. Variables start after R15. *)
   let next = ref 16 in
   let address line name =
     match Hashtbl.find_opt symbols name with
     | Some value -> value
     | None ->
+        (* RAM[16384] is the first word of screen memory. *)
         if !next >= 16384 then error line "variable RAM exhausted";
         let value = !next in
         Hashtbl.add symbols name value;

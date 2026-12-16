@@ -31,6 +31,8 @@ let () =
     "D+A",2; "D+M",66; "D-A",19; "D-M",83; "A-D",7; "M-D",71;
     "D&A",0; "D&M",64; "D|A",21; "D|M",85
   ] in
+  (* Try each computation with all eight destination and jump choices.
+     The empty strings exercise instructions that omit either field. *)
   List.iter (fun (comp, bits) ->
     List.iteri (fun d dest ->
       List.iteri (fun j jump ->

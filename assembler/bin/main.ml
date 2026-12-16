@@ -18,6 +18,8 @@ let () =
           Fun.protect ~finally:(fun () -> close_in_noerr ic)
             (fun () -> Parser.parse_channel ic)
     in
+    (* Resolve the whole program before printing so a late error cannot
+       leave a partially assembled program on stdout. *)
     let words = Machine.assemble program in
     if !bytes then (
       set_binary_mode_out stdout true;

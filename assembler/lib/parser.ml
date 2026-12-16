@@ -1,5 +1,7 @@
 open Ast
 
+(* The first bit selects A (0) or RAM[A] (1) as the second ALU input.
+   The remaining six bits tell the ALU which operation to perform. *)
 let computations = [
   "0", 0b0101010; "1", 0b0111111; "-1", 0b0111010;
   "D", 0b0001100; "A", 0b0110000; "M", 0b1110000;
@@ -14,6 +16,8 @@ let computations = [
   "D|A", 0b0010101; "D|M", 0b1010101
 ]
 
+(* Each destination gets one bit. For example, MD writes the result
+   to both M (001) and D (010), giving 011. *)
 let destinations = ["M",1; "D",2; "MD",3; "A",4; "AM",5; "AD",6; "AMD",7]
 let jumps = ["JGT",1; "JEQ",2; "JGE",3; "JLT",4; "JNE",5; "JLE",6; "JMP",7]
 
@@ -40,6 +44,8 @@ let parse_address line s =
     | _ -> error line "address outside 0..32767"
   else Symbol (symbol line s)
 
+(* For D=M;JGT, split off JGT first, then separate D from M.
+   An omitted field gets zero bits. An explicit separator needs a value. *)
 let parse_c line s =
   let body, jump = match String.split_on_char ';' s with
     | [body] -> body, 0
@@ -81,6 +87,8 @@ let parse_string s =
   |> List.mapi (fun i -> parse_line (i+1))
   |> List.filter_map Fun.id
 
+(* Count blank lines and comments too, so errors point to the same
+   line numbers the reader sees in their editor. *)
 let parse_channel ic =
   let rec read line acc =
     match input_line ic with
